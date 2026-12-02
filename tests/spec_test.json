@@ -1,0 +1,6 @@
+[
+  {"op": "load_const", "const": 769, "addr": 10},
+  {"op": "read_mem", "dst": 918, "src": 1009},
+  {"op": "write_mem", "dst_ptr": 608, "src": 37},
+  {"op": "abs", "src": 280, "dst": 481}
+]
