@@ -1,0 +1,8 @@
+[
+  {"op": "load_const", "const": -42, "addr": 1000},
+  {"op": "load_const", "const": 0, "addr": 1001},
+  {"op": "load_const", "const": 17, "addr": 1002},
+  {"op": "abs", "src": 1000, "dst": 1010},
+  {"op": "abs", "src": 1001, "dst": 1011},
+  {"op": "abs", "src": 1002, "dst": 1012}
+]

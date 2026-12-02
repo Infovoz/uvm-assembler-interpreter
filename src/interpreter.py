@@ -63,10 +63,16 @@ def exec_write_mem(memory: list[int], instr: dict[str, int]) -> None:
     memory[target_addr] = memory[instr["C"]]
 
 
+def exec_abs(memory: list[int], instr: dict[str, int]) -> None:
+    """Выполняет унарную операцию abs: mem[C] = abs(mem[B])."""
+    memory[instr["C"]] = abs(memory[instr["B"]])
+
+
 EXECUTORS = {
     OP_LOAD_CONST: exec_load_const,
     OP_READ_MEM: exec_read_mem,
     OP_WRITE_MEM: exec_write_mem,
+    OP_ABS: exec_abs,
 }
 
 
