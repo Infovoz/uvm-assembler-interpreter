@@ -1,0 +1,18 @@
+[
+  {"op": "load_const", "const": -15, "addr": 1000},
+  {"op": "load_const", "const": 42, "addr": 1001},
+  {"op": "load_const", "const": -100, "addr": 1002},
+  {"op": "load_const", "const": 0, "addr": 1003},
+  {"op": "load_const", "const": -7, "addr": 1004},
+  {"op": "load_const", "const": 88, "addr": 1005},
+  {"op": "load_const", "const": -1, "addr": 1006},
+  {"op": "load_const", "const": 512, "addr": 1007},
+  {"op": "abs", "src": 1000, "dst": 1000},
+  {"op": "abs", "src": 1001, "dst": 1001},
+  {"op": "abs", "src": 1002, "dst": 1002},
+  {"op": "abs", "src": 1003, "dst": 1003},
+  {"op": "abs", "src": 1004, "dst": 1004},
+  {"op": "abs", "src": 1005, "dst": 1005},
+  {"op": "abs", "src": 1006, "dst": 1006},
+  {"op": "abs", "src": 1007, "dst": 1007}
+]

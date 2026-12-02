@@ -1,0 +1,18 @@
+[
+  {"op": "load_const", "const": -1, "addr": 2000},
+  {"op": "load_const", "const": -2, "addr": 2001},
+  {"op": "load_const", "const": -3, "addr": 2002},
+  {"op": "load_const", "const": -4, "addr": 2003},
+  {"op": "load_const", "const": -5, "addr": 2004},
+  {"op": "load_const", "const": -6, "addr": 2005},
+  {"op": "load_const", "const": -7, "addr": 2006},
+  {"op": "load_const", "const": -8, "addr": 2007},
+  {"op": "abs", "src": 2000, "dst": 2000},
+  {"op": "abs", "src": 2001, "dst": 2001},
+  {"op": "abs", "src": 2002, "dst": 2002},
+  {"op": "abs", "src": 2003, "dst": 2003},
+  {"op": "abs", "src": 2004, "dst": 2004},
+  {"op": "abs", "src": 2005, "dst": 2005},
+  {"op": "abs", "src": 2006, "dst": 2006},
+  {"op": "abs", "src": 2007, "dst": 2007}
+]
