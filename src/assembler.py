@@ -16,6 +16,7 @@ SHIFT_C_STD = 22
 
 SIZE_LOAD_CONST = 7
 SIZE_STD = 5
+MASK_B_LOAD = (1 << 28) - 1
 
 
 def parse_load_const(instr: dict[str, Any]) -> dict[str, int]:
@@ -79,7 +80,8 @@ def encode_instruction(fields: dict[str, int]) -> bytes:
     val_b = fields["B"]
     val_c = fields["C"]
     if op_code == OP_LOAD_CONST:
-        raw = op_code | (val_b << SHIFT_B) | (val_c << SHIFT_C_LOAD)
+        masked_b = val_b & MASK_B_LOAD
+        raw = op_code | (masked_b << SHIFT_B) | (val_c << SHIFT_C_LOAD)
         return raw.to_bytes(SIZE_LOAD_CONST, byteorder="little")
     raw = op_code | (val_b << SHIFT_B) | (val_c << SHIFT_C_STD)
     return raw.to_bytes(SIZE_STD, byteorder="little")

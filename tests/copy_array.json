@@ -1,0 +1,12 @@
+[
+  {"op": "load_const", "const": 10, "addr": 1000},
+  {"op": "load_const", "const": 20, "addr": 1001},
+  {"op": "load_const", "const": 30, "addr": 1002},
+  {"op": "load_const", "const": 40, "addr": 1003},
+  {"op": "read_mem", "dst": 1010, "src": 1000},
+  {"op": "read_mem", "dst": 1011, "src": 1001},
+  {"op": "load_const", "const": 1012, "addr": 999},
+  {"op": "write_mem", "dst_ptr": 999, "src": 1002},
+  {"op": "load_const", "const": 1013, "addr": 999},
+  {"op": "write_mem", "dst_ptr": 999, "src": 1003}
+]
