@@ -10,6 +10,13 @@ OP_READ_MEM = 22
 OP_WRITE_MEM = 17
 OP_ABS = 21
 
+SHIFT_B = 5
+SHIFT_C_LOAD = 33
+SHIFT_C_STD = 22
+
+SIZE_LOAD_CONST = 7
+SIZE_STD = 5
+
 
 def parse_load_const(instr: dict[str, Any]) -> dict[str, int]:
     """Преобразует команду загрузки константы в IR."""
@@ -66,10 +73,26 @@ def assemble_to_ir(program: list[dict[str, Any]]) -> list[dict[str, int]]:
     return ir_list
 
 
-def format_ir_line(fields: dict[str, int]) -> str:
-    """Форматирует словарь полей команды в строку вида A=13, B=769, C=10."""
-    parts = [f"{key}={val}" for key, val in fields.items()]
-    return ", ".join(parts)
+def encode_instruction(fields: dict[str, int]) -> bytes:
+    """Кодирует одну команду из IR в последовательность байтов."""
+    op_code = fields["A"]
+    val_b = fields["B"]
+    val_c = fields["C"]
+    if op_code == OP_LOAD_CONST:
+        raw = op_code | (val_b << SHIFT_B) | (val_c << SHIFT_C_LOAD)
+        return raw.to_bytes(SIZE_LOAD_CONST, byteorder="little")
+    raw = op_code | (val_b << SHIFT_B) | (val_c << SHIFT_C_STD)
+    return raw.to_bytes(SIZE_STD, byteorder="little")
+
+
+def assemble_to_binary(ir_program: list[dict[str, int]]) -> list[bytes]:
+    """Транслирует промежуточное представление в список байтовых команд."""
+    return [encode_instruction(item) for item in ir_program]
+
+
+def format_bytes_line(chunk: bytes) -> str:
+    """Форматирует байты команды в вид 0x2D, 0x60, 0x00..."""
+    return ", ".join(f"0x{byte:02X}" for byte in chunk)
 
 
 def parse_args() -> argparse.Namespace:
@@ -80,7 +103,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--test",
         action="store_true",
-        help="Вывести промежуточное представление на экран",
+        help="Вывести машинный код в байтовом формате",
     )
     return parser.parse_args()
 
@@ -91,10 +114,15 @@ def main() -> None:
     raw_text = args.source.read_text(encoding="utf-8")
     program = json.loads(raw_text)
     ir_program = assemble_to_ir(program)
+    encoded_chunks = assemble_to_binary(ir_program)
+
+    binary_data = b"".join(encoded_chunks)
+    args.output.write_bytes(binary_data)
+    print(f"Размер двоичного файла: {len(binary_data)} байт")
 
     if args.test:
-        for item in ir_program:
-            print(format_ir_line(item))
+        for chunk in encoded_chunks:
+            print(format_bytes_line(chunk))
 
 
 if __name__ == "__main__":
