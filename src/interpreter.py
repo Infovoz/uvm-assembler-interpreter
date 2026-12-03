@@ -30,8 +30,10 @@ def sign_extend_28(value: int) -> int:
     return value
 
 
-def decode_instruction(memory: list[int], pc: int) -> tuple[dict[str, int], int]:
-    """Читает команду из объединенной памяти и возвращает (IR, новый_pc)."""
+def decode_instruction(
+    memory: list[int], pc: int
+) -> tuple[dict[str, int], int]:
+    """Читает команду из памяти и возвращает (IR, новый_pc)."""
     op_code = memory[pc] & MASK_OP
     size = SIZE_LOAD_CONST if op_code == OP_LOAD_CONST else SIZE_STD
     chunk = bytes(memory[pc : pc + size])
@@ -77,7 +79,7 @@ EXECUTORS = {
 
 
 def run_vm(program_bytes: bytes) -> list[int]:
-    """Загружает программу в объединенную память и исполняет её."""
+    """Загружает программу в объединённую память и исполняет её."""
     memory = [0] * MEMORY_SIZE
     code_len = len(program_bytes)
     for idx, byte_val in enumerate(program_bytes):
@@ -112,13 +114,17 @@ def save_dump(memory: list[int], dump_path: Path, addr_range: str) -> None:
 
 def parse_args() -> argparse.Namespace:
     """Разбирает аргументы командной строки интерпретатора."""
-    parser = argparse.ArgumentParser(description="Интерпретатор УВМ (Вариант 17)")
-    parser.add_argument("binary", type=Path, help="Путь к бинарному файлу")
-    parser.add_argument("dump", type=Path, help="Путь к выходному JSON-дампу")
+    parser = argparse.ArgumentParser(
+        description="Интерпретатор УВМ (Вариант 17)"
+    )
     parser.add_argument(
-        "range",
-        type=str,
-        help="Диапазон адресов памяти для дампа (например, 1000:1010)",
+        "binary", type=Path, help="Путь к бинарному файлу"
+    )
+    parser.add_argument(
+        "dump", type=Path, help="Путь к выходному JSON-дампу"
+    )
+    parser.add_argument(
+        "range", type=str, help="Диапазон адресов (например, 1000:1010)"
     )
     return parser.parse_args()
 
